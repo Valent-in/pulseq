@@ -27,7 +27,7 @@ label {
 
 iframe {
 	border: none;
-	width: 340px;
+	width: 330px;
 	height: 80px;
 }
 
@@ -751,10 +751,13 @@ input[type=range].range--volume {
 }
 
 .select-list-entry--current:before {
-	content: "*";
-	font-weight: bold;
+	content: "";
 	position: absolute;
 	left: 3px;
+	top: 3px;
+	bottom: 3px;
+	width: 3px;
+	background-color: #777;
 }
 
 .select-list-entry:hover {

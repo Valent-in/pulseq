@@ -84,8 +84,6 @@
 #pattern-main table td.pattern-black-key {
 	background-color: #333;
 	border-right: 8px solid #111;
-	border-top: 1px solid #111;
-	border-bottom: 2px solid #111;
 	color: transparent;
 }
 
