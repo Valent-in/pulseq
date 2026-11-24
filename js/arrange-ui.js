@@ -64,7 +64,7 @@ function ArrangeUi(songObj, onPatternSelectCallback, defaults) {
 
 			for (let j = startPoint; j >= Math.max(0, startPoint - patternBars + 1); j--)
 				if (songObj.song[j][i])
-					songObj.song[j][i] = false;
+					songObj.song[j][i] = null;
 		}
 
 		songObj.song.splice(startPoint, length);
@@ -277,7 +277,7 @@ function ArrangeUi(songObj, onPatternSelectCallback, defaults) {
 		let startPoint = col;
 
 		if (songObj.song[col][row]) {
-			songObj.song[col][row] = false;
+			songObj.song[col][row] = null;
 			drawBlock(col, row, false);
 		} else {
 			if (targetCell.classList.contains("js-fill-tail")) {
@@ -285,7 +285,7 @@ function ArrangeUi(songObj, onPatternSelectCallback, defaults) {
 				while (!songObj.song[startPoint][row])
 					startPoint--;
 
-				songObj.song[startPoint][row] = false;
+				songObj.song[startPoint][row] = null;
 				drawBlock(startPoint, row, false);
 			} else {
 				let len = Math.ceil(songObj.patterns[row].length / songObj.barSteps);
