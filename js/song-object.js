@@ -376,11 +376,7 @@ function SongObject(onSynthChangeCallback) {
 			return false;
 		}
 
-		for (let seq of this.currentPattern.patternData) {
-			seq.notes.length = len;
-			seq.lengths.length = len;
-			seq.volumes.length = len;
-		}
+		this.currentPattern.setLength(len);
 
 		return true;
 	}

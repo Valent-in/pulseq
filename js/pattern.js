@@ -12,7 +12,34 @@ class Pattern {
 
 	addLayer = () => {
 		this.activeIndex = this.patternData.length;
-		this.patternData.push({ notes: [], lengths: [], volumes: [], filtF: [], filtQ: [], fxWet: [], synthIndex: null });
+		let l = ({ notes: [], lengths: [], volumes: [], filtF: [], filtQ: [], fxWet: [], synthIndex: null });
+		this.setLayerLength(l);
+		this.patternData.push(l);
+	}
+
+	setLayerLength(layerData) {
+		expandOrShrink(layerData.notes, "", this.length);
+		expandOrShrink(layerData.lengths, 0, this.length);
+		expandOrShrink(layerData.volumes, 0, this.length);
+
+		layerData.filtF.length = Math.min(layerData.filtF.length, this.length);
+		layerData.filtQ.length = Math.min(layerData.filtQ.length, this.length);
+		layerData.fxWet.length = Math.min(layerData.fxWet.length, this.length);
+
+		function expandOrShrink(arr, defaultValue, len) {
+			let tmpLen = arr.length;
+			arr.length = len;
+
+			if (tmpLen < len)
+				arr.fill(defaultValue, tmpLen, len);
+		}
+	}
+
+	setLength(targetLength) {
+		this.length = targetLength;
+
+		for (let layer of this.patternData)
+			this.setLayerLength(layer);
 	}
 
 	deleteActiveLayer() {

@@ -415,15 +415,15 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 	}
 
 	function setNoteAtColumn(note, col) {
-		songObj.currentPattern.patternData[songObj.currentPattern.activeIndex].notes[col] = note;
+		songObj.currentPattern.patternData[songObj.currentPattern.activeIndex].notes[col] = note || "";
 	}
 
 	function setNoteLengthAtColumn(length, col) {
 		songObj.currentPattern.patternData[songObj.currentPattern.activeIndex].lengths[col] = length;
 	}
 
-	function setNoteVolumeAtColumn(length, col) {
-		songObj.currentPattern.patternData[songObj.currentPattern.activeIndex].volumes[col] = length;
+	function setNoteVolumeAtColumn(volume, col) {
+		songObj.currentPattern.patternData[songObj.currentPattern.activeIndex].volumes[col] = volume;
 	}
 
 	function getSynthFromLayer() {
