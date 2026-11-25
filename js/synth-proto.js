@@ -18,10 +18,15 @@ class SynthProto {
 		this.FXsync = false;
 		this.glide = 0;
 
+		this.filterFreqInput = 0;
+		this.filterFreqSweep = 0;
+		this.filterQSweep = 0;
 		this.fxWetSweep = 0;
 		this.lastVolumeMod = 0;
 
 		this.values = {
+			filterFreqValue: 0,
+			filterQValue: 0,
 			volumeValue: 0,
 			panValue: 0,
 			FXAmountValue: 0,
@@ -51,6 +56,117 @@ class SynthProto {
 		this.ampout.gain.value = this.calculateVolume();
 	}
 
+	mute(isMute) {
+		this.isMuted = isMute;
+
+		if (isMute) {
+			this.ampout.gain.value = 0;
+			if (this.FX)
+				this.FX.wet.value = 0;
+		} else {
+			this.ampout.gain.value = this.calculateVolume();
+			this.setFxWet();
+		}
+	}
+
+	addFilter(filterType, input, output) {
+		if (filterType == "[none]") {
+			if (!this.filter)
+				return;
+
+			if (this.filter_modgain)
+				this.filter_modgain.disconnect();
+
+			if (input) {
+				input.disconnect();
+				input.chain(output);
+			}
+
+			this.filter.disconnect();
+			this.filter.dispose();
+			this.filter = null;
+
+			console.log("remove filter");
+		} else {
+			if (this.filter) {
+				this.filter.type = filterType;
+			} else {
+				this.filter = new Tone.BiquadFilter(this.values.filterFreqValue, filterType);
+
+				if (input) {
+					input.disconnect();
+					input.chain(this.filter);
+				}
+
+				this.filter.chain(output);
+
+				if (this.filter_modgain)
+					this.filter_modgain.connect(this.filter.frequency);
+
+				console.log("add filter");
+			}
+			this.resetFilter();
+		}
+	}
+
+	filterExp(x) {
+		let absX = Math.abs(x);
+		let mod = x > 0 ? 1 : -1;
+		return (2 ** absX - 1) * 320 * mod;
+	}
+
+	filterSweep(freq, q, time, duration) {
+		if (!this.filter)
+			return;
+
+		let glideTime = Math.max(duration * this.glide, 0.01);
+		let qRamp, fInput;
+
+		if (q || q === 0) {
+			qRamp = q;
+			fInput = freq;
+		} else {
+			qRamp = this.values.filterQValue;
+			fInput = this.filterFreqInput;
+		}
+
+		if (qRamp != this.filterQSweep) {
+			this.filter.Q.linearRampTo(qRamp, glideTime, time);
+			this.filterQSweep = qRamp;
+		}
+
+		if (fInput != this.filterFreqSweep) {
+			let fRamp = this.filterExp(fInput);
+			this.filter.frequency.linearRampTo(fRamp, glideTime, time);
+			this.filterFreqSweep = fInput;
+		}
+	}
+
+	resetFilter() {
+		if (!this.filter)
+			return;
+
+		this.filter.frequency.value = this.values.filterFreqValue;
+		this.filter.Q.value = this.values.filterQValue;
+		this.filterFreqSweep = this.filterFreqInput;
+		this.filterQSweep = this.values.filterQValue
+	}
+
+	setFilterQ(value) {
+		this.filterQSweep = value;
+		this.values.filterQValue = value;
+		if (this.filter)
+			this.filter.Q.value = value;
+	}
+
+	setFilterFrequency(value) {
+		this.filterFreqSweep = value;
+		this.filterFreqInput = value;
+		this.values.filterFreqValue = this.filterExp(value);
+		if (this.filter)
+			this.filter.frequency.value = this.values.filterFreqValue;
+	}
+
 	fxSweep(wet, time, duration) {
 		if (!this.FX || this.isMuted)
 			return;
@@ -76,19 +192,6 @@ class SynthProto {
 
 		if (this.FX && !this.isMuted)
 			this.FX.wet.value = this.values.FXWetValue;
-	}
-
-	mute(isMute) {
-		this.isMuted = isMute;
-
-		if (isMute) {
-			this.ampout.gain.value = 0;
-			if (this.FX)
-				this.FX.wet.value = 0;
-		} else {
-			this.ampout.gain.value = this.calculateVolume();
-			this.setFxWet();
-		}
 	}
 
 	addFX(type) {
@@ -261,20 +364,27 @@ class SynthProto {
 
 			this.pan = new Tone.Panner(0);
 			this.pan.pan.value = this.values.panValue;
-			input.disconnect();
-			input.chain(this.pan);
 			this.pan.chain(output);
+
+			if (input) {
+				input.disconnect();
+				input.chain(this.pan);
+			}
 
 			console.log("add pan");
 		} else {
 			if (!this.pan)
 				return;
 
-			input.disconnect();
+			if (input) {
+				input.disconnect();
+				input.chain(output);
+			}
+
 			this.pan.disconnect();
 			this.pan.dispose();
 			this.pan = null;
-			input.chain(output);
+
 			console.log("remove pan");
 		}
 	}

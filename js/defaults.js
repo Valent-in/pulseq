@@ -3,7 +3,7 @@
 const DEFAULT_PARAMS = {};
 
 DEFAULT_PARAMS.programVersion = "2.0.1";
-DEFAULT_PARAMS.fileFormatVersion = "22";
+DEFAULT_PARAMS.fileFormatVersion = "23";
 
 DEFAULT_PARAMS.maxPatternSteps = 64;
 DEFAULT_PARAMS.minSongBars = 32;
@@ -17,6 +17,9 @@ DEFAULT_PARAMS.heavyEffects = "reverb phaser";
 
 DEFAULT_PARAMS.synthPluginState = {
 	"synth-amplifier-gain": 1,
+	"synth-filter-frequency": 1,
+	"synth-filter-quality": 0,
+	"synth-filter-type": "[none]",
 	"synth-fx-amount": 0.5,
 	"synth-fx-rate": 0.5,
 	"synth-fx-sync": false,

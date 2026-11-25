@@ -76,19 +76,9 @@ class Synth extends SynthProto {
 		this.envelope.chain(this.ampAM);
 		this.ampAM.chain(this.ampout);
 
-		this.filterFreqInput = 0;
-		this.filterFreqSweep = 0;
-		this.filterQSweep = 0;
-
 		this.freqSignal = new Tone.Signal({ units: "frequency" });
 		this.lastNote = "";
 	}
-
-	filterExp(x) {
-		let absX = Math.abs(x);
-		let mod = x > 0 ? 1 : -1;
-		return (2 ** absX - 1) * 320 * mod;
-	};
 
 	triggerAttack(note, volumeMod, time, duration) {
 		if (this.porta && this.lastNote) {
@@ -144,43 +134,6 @@ class Synth extends SynthProto {
 			let glideTime = Math.max(duration * this.glide, 0.01);
 			this.ampout.gain.linearRampTo(this.calculateVolume(), glideTime, time);
 		}
-	}
-
-	filterSweep(freq, q, time, duration) {
-		if (!this.filter)
-			return;
-
-		let glideTime = Math.max(duration * this.glide, 0.01);
-		let qRamp, fInput;
-
-		if (q || q === 0) {
-			qRamp = q;
-			fInput = freq;
-		} else {
-			qRamp = this.values.filterQValue;
-			fInput = this.filterFreqInput;
-		}
-
-		if (qRamp != this.filterQSweep) {
-			this.filter.Q.linearRampTo(qRamp, glideTime, time);
-			this.filterQSweep = qRamp;
-		}
-
-		if (fInput != this.filterFreqSweep) {
-			let fRamp = this.filterExp(fInput);
-			this.filter.frequency.linearRampTo(fRamp, glideTime, time);
-			this.filterFreqSweep = fInput;
-		}
-	}
-
-	resetFilter() {
-		if (!this.filter)
-			return;
-
-		this.filter.frequency.value = this.values.filterFreqValue;
-		this.filter.Q.value = this.values.filterQValue;
-		this.filterFreqSweep = this.filterFreqInput;
-		this.filterQSweep = this.values.filterQValue
 	}
 
 	resetPorta() {
@@ -337,52 +290,7 @@ class Synth extends SynthProto {
 	}
 
 	addFilter(filterType) {
-		if (filterType == "[none]") {
-			if (!this.filter)
-				return;
-
-			if (this.filter_modgain)
-				this.filter_modgain.disconnect();
-
-			this.envelope.disconnect(this.filter);
-			this.filter.disconnect(this.ampAM);
-			this.filter.dispose();
-			this.filter = null;
-
-			this.envelope.chain(this.ampAM);
-			console.log("remove filter");
-		} else {
-			if (this.filter) {
-				this.filter.type = filterType;
-			} else {
-				this.filter = new Tone.BiquadFilter(this.values.filterFreqValue, filterType);
-
-				this.envelope.disconnect(this.ampAM);
-				this.envelope.chain(this.filter);
-				this.filter.chain(this.ampAM);
-
-				if (this.filter_modgain)
-					this.filter_modgain.connect(this.filter.frequency);
-
-				console.log("add filter");
-			}
-			this.resetFilter();
-		}
-	}
-
-	setFilterQ(value) {
-		this.filterQSweep = value;
-		this.values.filterQValue = value;
-		if (this.filter)
-			this.filter.Q.value = value;
-	}
-
-	setFilterFrequency(value) {
-		this.filterFreqSweep = value;
-		this.filterFreqInput = value;
-		this.values.filterFreqValue = this.filterExp(value);
-		if (this.filter)
-			this.filter.frequency.value = this.values.filterFreqValue;
+		super.addFilter(filterType, this.envelope, this.ampAM);
 	}
 
 	setFilterModAmount(value) {

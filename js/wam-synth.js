@@ -7,19 +7,22 @@ class WamSynth extends SynthProto {
 		this._overlap = 128 / Tone.context.sampleRate;
 	}
 
-	filterSweep() { }
-	resetFilter() { }
 	resetPorta() { }
 
 	setPlugin(plugin) {
 		this.plugin = plugin;
-		this.plugin.node.connect(this.ampout);
-		this.addPan(!!this.panValue);
+		plugin.node.connect(this.filter || this.pan || this.ampout);
 	}
 
 	addPan(isPan) {
-		if (this.plugin)
-			super.addPan(isPan, this.plugin.node, this.ampout);
+		if (this.filter)
+			super.addPan(isPan, this.filter, this.ampout);
+		else
+			super.addPan(isPan, this.plugin && this.plugin.node, this.ampout);
+	}
+
+	addFilter(filterType) {
+		super.addFilter(filterType, this.plugin && this.plugin.node, this.pan || this.ampout);
 	}
 
 	triggerAttack(note, volumeMod, time, duration) {
