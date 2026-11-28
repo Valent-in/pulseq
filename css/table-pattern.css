@@ -351,16 +351,16 @@
 	width: 5px;
 	background-color: #333;
 	pointer-events: none;
+	border-right: 1px solid #111;
+	box-sizing: border-box;
 }
 
 #pattern-auto-row .filter-bar.filt-q-bar {
-	left: 7px;
-	width: 4px;
+	left: 6px;
 }
 
 #pattern-auto-row .filter-bar.fx-wet-bar {
-	left: 12px;
-	width: 3px;
+	left: 11px;
 }
 
 #pattern-auto-row td.filt-active .filt-f-bar {
@@ -372,7 +372,13 @@
 }
 
 #pattern-auto-row td.fx-active .fx-wet-bar {
-	background-color: #4db;
+	background-color: #4b9;
+}
+
+#pattern-auto-row.auto-locked td.filt-active .filt-f-bar,
+#pattern-auto-row.auto-locked td.filt-active .filt-q-bar,
+#pattern-auto-row.auto-locked td.fx-active .fx-wet-bar {
+	background-color: #393939;
 }
 
 #pattern-auto-row.no-filter-set .filt-f-bar,
@@ -381,8 +387,14 @@
 	display: none;
 }
 
-#pattern-auto-row td.filt-active, #pattern-auto-row td.fx-active {
+#pattern-auto-row td.filt-active,
+#pattern-auto-row td.fx-active {
 	background-color: #241a34;
+}
+
+#pattern-auto-row.auto-locked td.filt-active,
+#pattern-auto-row.auto-locked td.fx-active {
+	background-color: #322;
 }
 
 #pattern-auto-row.no-filter-set td.filt-active:not(.fx-active),

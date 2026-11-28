@@ -336,8 +336,16 @@ function Scheduler(songObj, barCallback, stepCallback) {
 				let stepLen = (60 / songObj.bpm) / 4 - 0.001;
 				let stopTime = time + lenCoef * stepLen;
 
-				synth.filterSweep(filterF, filterQ, time, stepLen);
-				synth.fxSweep(fxWet, time, stepLen);
+				let automated = true;
+				for (let k = 0; k < j; k++)
+					if (pattern.patternData[k].synthIndex === synthIndex) {
+						automated = false;
+						break;
+					}
+				if (automated) {
+					synth.filterSweep(filterF, filterQ, time, stepLen);
+					synth.fxSweep(fxWet, time, stepLen);
+				}
 
 				if (!note)
 					continue;

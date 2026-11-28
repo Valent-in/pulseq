@@ -643,6 +643,14 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 			return;
 		}
 
+		let autoLayerIndex = checkAutoLock();
+		if (autoLayerIndex >= 0) {
+			let index = songObj.currentPattern.patternData[autoLayerIndex].synthIndex;
+			let name = songObj.synthNames[index];
+			showToast(`Use ${name} layer [${autoLayerIndex + 1}]`);
+			return;
+		}
+
 		if (e.target.id == "automation-levels-set") {
 			automationControls.classList.toggle("nodisplay");
 			return;
@@ -864,6 +872,12 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 	}
 
 	function updateControlMode() {
+		if (checkAutoLock() >= 0) {
+			automationControls.classList.add("nodisplay");
+			autoLevelsSet.style.backgroundColor = "#777";
+			return;
+		}
+
 		if (!checkFx() && !checkFilter()) {
 			automationControls.classList.add("nodisplay");
 			autoLevelsSet.style.backgroundColor = "#333";
@@ -896,11 +910,28 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 		}
 	}
 
+	function checkAutoLock() {
+		let pattern = songObj.currentPattern;
+		let activeIndex = songObj.currentPattern.activeIndex;
+		let synthIndex = pattern.patternData[activeIndex].synthIndex;
+		let automated = true;
+		for (let k = 0; k < activeIndex; k++)
+			if (pattern.patternData[k].synthIndex === synthIndex)
+				return k;
+
+		return -1;
+	}
+
 	function redrawAutomationRow(ptrnData) {
 		if (checkFilter() || checkFx())
 			autoRow.classList.remove("inactive");
 		else
 			autoRow.classList.add("inactive");
+
+		if (checkAutoLock() >= 0)
+			autoRow.classList.add("auto-locked");
+		else
+			autoRow.classList.remove("auto-locked");
 
 		if (checkFilter())
 			autoRow.classList.remove("no-filter-set");
