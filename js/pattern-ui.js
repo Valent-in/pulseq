@@ -13,8 +13,9 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 	let dragStartCol = 0;
 
 	let pointerPress = false;
-	let pressTimeout = null;
 	let cancelClick = false;
+	let pressTimeout = null;
+	let copyTimeout = null;
 
 	let barLength = 0;
 	let velocityStep = 12;
@@ -63,6 +64,8 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 		if (e.target.nodeName != "TD" || e.button == 1)
 			return;
 
+		cancelClick = false;
+
 		if (!e.target.id.includes("_row-")) {
 			autoRowPointerListener(e);
 			pianoColumnListener(e);
@@ -70,7 +73,6 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 		}
 
 		pointerPress = true;
-		cancelClick = false;
 
 		let coords = getCellCoordinates(e.target);
 		dragStartCol = coords.col;
@@ -97,6 +99,8 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 
 		if (e.target.id.includes("_row-"))
 			sequencerCellListener(e.target);
+		else if (e.target.dataset.colnum)
+			copyVolumeFromColumn(e.target.dataset.colnum);
 		else
 			autoRowClickListener(e);
 
@@ -217,10 +221,13 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 				if (i == 0 && j == 0) {
 					lControl.classList.add("control-fill-" + lengthMod);
 					td.appendChild(lControl);
+					td.appendChild(document.createTextNode("copy"));
 				}
 
-				if (i == 0 && j > 0)
+				if (i == 0 && j > 0) {
 					playbackMarkers.push(td);
+					td.dataset.colnum = j;
+				}
 
 				if (i == 0 && (j - 1) % 4 == 0 && j > 1)
 					td.appendChild(document.createTextNode(j));
@@ -353,8 +360,29 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 		if (volumeMod < minVelocity)
 			volumeMod = 0;
 
+		setVolumeControl();
+	}
+
+	function setVolumeControl() {
 		let shadow = "inset " + Math.round(volumeControl.clientWidth * volumeMod / 100 - 1) + "px 0 0 0 #111";
 		volumeControl.style.boxShadow = shadow;
+	}
+
+	function copyVolumeFromColumn(column) {
+		let cindex = column - 1;
+		let activeIndex = songObj.currentPattern.activeIndex;
+		volumeMod = songObj.currentPattern.patternData[activeIndex].volumes[cindex] || 0;
+		setVolumeControl();
+		showToast("Velocity " + (100 + volumeMod) + "%");
+
+		lControl.style.visibility = "hidden";
+		volumeControl.style.visibility = "hidden";
+		clearTimeout(copyTimeout);
+
+		copyTimeout = setTimeout(() => {
+			lControl.style.visibility = "visible";
+			volumeControl.style.visibility = "visible";
+		}, 1500);
 	}
 
 	function pointerEndListener() {

@@ -33,6 +33,11 @@
 	border-bottom: 1px solid #444;
 	border-right: 1px solid #444;
 	border-left: none;
+	font-size: 0.7rem;
+	padding-left: 3px;
+	color: #696969;
+	font-weight: normal;
+	box-shadow: inset 1px 0 0 0 #444;
 }
 
 #pattern-main table #seq-volume-cell {
@@ -110,6 +115,7 @@
 	border: 1px solid #696969;
 	border-bottom-right-radius: 3px;
 	font-weight: normal;
+	font-size: 1rem;
 }
 
 #note-length-control:before {
