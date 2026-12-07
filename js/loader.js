@@ -155,6 +155,8 @@ loader.importSong = function (songObj, expObj, isOffline) {
 
 loader.exportSong = function (songObj, isCleanup, selectors) {
 	let expObj = {};
+	let appState = {};
+	expObj.appState = appState;
 
 	expObj.songFormatVersion = DEFAULT_PARAMS.fileFormatVersion;
 
@@ -165,18 +167,16 @@ loader.exportSong = function (songObj, isCleanup, selectors) {
 	} else {
 		expObj.synthParams = songObj.synthParams;
 
-		let appState = {};
 		appState.activePattern = songObj.currentPatternIndex;
 		appState.activeSynth = songObj.currentSynthIndex;
 		appState.startPoint = songObj.arrangeStartPoint;
-		appState.rootIndex = selectors.selectRoot;
-		appState.scaleIndex = selectors.selectScale;
-
-		appState.muteStatus = [];
-		songObj.synths.forEach(e => { appState.muteStatus.push(e.isMuted) });
-
-		expObj.appState = appState;
 	}
+
+	appState.rootIndex = selectors.selectRoot;
+	appState.scaleIndex = selectors.selectScale;
+
+	appState.muteStatus = [];
+	songObj.synths.forEach(e => { appState.muteStatus.push(e.isMuted) });
 
 	expObj.synthNames = songObj.synthNames;
 	expObj.song = songObj.song;
