@@ -142,6 +142,10 @@ loader.importSong = function (songObj, expObj, isOffline) {
 		for (let i = 0; i < songObj.synths.length; i++)
 			songObj.synths[i].mute(appState.muteStatus[i]);
 
+		if (appState.lastFx)
+			for (let i = 0; i < songObj.synths.length; i++)
+				songObj.synths[i].lastFXType = appState.lastFx[i];
+
 	} else {
 		songObj.setCurrentPattern(0);
 		songObj.arrangeStartPoint = 0;
@@ -170,6 +174,9 @@ loader.exportSong = function (songObj, isCleanup, selectors) {
 		appState.activePattern = songObj.currentPatternIndex;
 		appState.activeSynth = songObj.currentSynthIndex;
 		appState.startPoint = songObj.arrangeStartPoint;
+
+		appState.lastFx = [];
+		songObj.synths.forEach(e => { appState.lastFx.push(e.lastFXType) });
 	}
 
 	appState.rootIndex = selectors.selectRoot;
