@@ -27,8 +27,8 @@ label {
 
 iframe {
 	border: none;
-	width: 330px;
-	height: 80px;
+	width: 325px;
+	height: 85px;
 }
 
 .iframe-loading {
@@ -757,7 +757,7 @@ input[type=range].range--volume {
 	top: 3px;
 	bottom: 3px;
 	width: 3px;
-	background-color: #777;
+	background-color: #606060;
 }
 
 .select-list-entry:hover {
@@ -779,7 +779,7 @@ input[type=range].range--volume {
 .js-synth-entry-menu {
 	float: right;
 	padding: 8px;
-	margin: -8px 0;
+	margin: -8px -6px;
 }
 
 .js-synth-entry-menu:hover {
