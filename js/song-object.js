@@ -145,7 +145,7 @@ function SongObject(onSynthChangeCallback) {
 		let ind = this.currentSynthIndex;
 		this.synths[ind].destroy();
 		this.synths[ind] = new WamSynth(this.compressor, this.bpm);
-		this.synthNames[ind] = title.split(" ")[0];
+		this.synthNames[ind] = this.generateSynthName(title.split(" ")[0], 1);
 		this.restoreSends();
 
 		let plugin = await wam.loadModule(name, false, true);
