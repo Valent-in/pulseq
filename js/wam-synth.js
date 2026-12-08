@@ -29,25 +29,25 @@ class WamSynth extends SynthProto {
 		if (!this.plugin)
 			return;
 
-		this.lastNote = Tone.Frequency(note).toMidi();
+		let midiNote = Tone.Frequency(note).toMidi();
 		let velocity = Math.round((100 + volumeMod) * 1.27);
 
 		const wamMidiEvent = {
 			type: "wam-midi",
 			time: time,
-			data: { bytes: [0x90, this.lastNote, velocity] }
+			data: { bytes: [0x90, midiNote, velocity] }
 		};
 
 		this.plugin.wamInstance.audioNode.scheduleEvents(wamMidiEvent);
 	}
 
 	_release(time, note) {
-		let offNote = Tone.Frequency(note).toMidi();
+		let midiNote = Tone.Frequency(note).toMidi();
 
 		const wamMidiEvent = {
 			type: "wam-midi",
 			time: time,
-			data: { bytes: [0x80, offNote, 127] }
+			data: { bytes: [0x80, midiNote, 127] }
 		};
 
 		this.plugin.wamInstance.audioNode.scheduleEvents(wamMidiEvent);
