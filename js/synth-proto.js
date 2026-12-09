@@ -13,8 +13,10 @@ class SynthProto {
 		this.bpm = transportBPM;
 		this.isMuted = false;
 
-		this.FXType = "[none]";
 		this.lastFXType = null;
+		this.lastSend = null;
+
+		this.FXType = "[none]";
 		this.FXsync = false;
 		this.glide = 0;
 

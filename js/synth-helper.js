@@ -500,7 +500,7 @@ function SynthHelper(songObj, synthUi, rebuildPatternSynthListCallback) {
 
 			let volValue = params["synth-amplifier-gain"];
 			let panValue = params["synth-pan"];
-			let isFxEnabled = (params["synth-fx-type"] != "[none]")
+			let isFxSet = (params["synth-fx-type"] != "[none]")
 
 			let entry = document.createElement("DIV");
 			entry.classList.add("mixer-entry");
@@ -514,7 +514,7 @@ function SynthHelper(songObj, synthUi, rebuildPatternSynthListCallback) {
 			let fxCheckbox = document.createElement("INPUT");
 			fxCheckbox.type = "checkbox";
 			fxCheckbox.id = "mixer-fx-chk-" + index;
-			fxCheckbox.checked = isFxEnabled;
+			fxCheckbox.checked = isFxSet;
 			let fxLabel = document.createElement("LABEL");
 			fxLabel.appendChild(document.createTextNode("FX"));
 			fxLabel.htmlFor = fxCheckbox.id;
@@ -522,6 +522,22 @@ function SynthHelper(songObj, synthUi, rebuildPatternSynthListCallback) {
 			if (!synth.lastFXType) {
 				fxCheckbox.disabled = true;
 				fxLabel.classList.add("disabled");
+			}
+
+			let sendCheckbox = document.createElement("INPUT");
+			sendCheckbox.type = "checkbox";
+			sendCheckbox.id = "mixer-send-chk-" + index;
+			let sendLabel = document.createElement("LABEL");
+			sendLabel.appendChild(document.createTextNode("send"));
+			sendLabel.htmlFor = sendCheckbox.id;
+
+			let isSendSet = songObj.sends[index] || songObj.sends[index] === 0;
+			let wasSendSet = synth.lastSend || synth.lastSend === 0;
+			sendCheckbox.checked = isSendSet;
+			if (!isSendSet && !wasSendSet ||
+				!songObj.fxPlugins[songObj.sends[index]] && !songObj.fxPlugins[synth.lastSend]) {
+				sendCheckbox.disabled = true;
+				sendLabel.classList.add("disabled");
 			}
 
 			let fxWarn = document.createElement("SPAN");
@@ -544,6 +560,8 @@ function SynthHelper(songObj, synthUi, rebuildPatternSynthListCallback) {
 			headerDiv.appendChild(fxWarn);
 			headerDiv.appendChild(fxLabel);
 			headerDiv.appendChild(fxCheckbox);
+			headerDiv.appendChild(sendLabel);
+			headerDiv.appendChild(sendCheckbox);
 
 			let volumeDiv = document.createElement("DIV");
 			volumeDiv.classList.add("mixer-line");
@@ -596,6 +614,13 @@ function SynthHelper(songObj, synthUi, rebuildPatternSynthListCallback) {
 					let idValue = synthParamApply("synth-fx-type", "[none]", synth);
 					params[idValue.id] = idValue.value;
 				}
+			}
+
+			sendCheckbox.onchange = () => {
+				if (sendCheckbox.checked)
+					songObj.setSend(index, synth.lastSend);
+				else
+					songObj.setSend(index, null);
 			}
 
 			muteButton.onclick = () => {

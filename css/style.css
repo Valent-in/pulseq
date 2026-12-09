@@ -1271,6 +1271,7 @@ input[type=file]:focus + span {
 .mixer-header-line input[type=checkbox] {
 	float: right;
 	margin-top: 0.1rem;
+	margin-left: 12px;
 }
 
 .mixer-header-line label {

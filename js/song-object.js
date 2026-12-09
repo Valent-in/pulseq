@@ -44,6 +44,7 @@ function SongObject(onSynthChangeCallback) {
 		if (sendIndex === null) {
 			this.synths[synthIndex].reconnect(this.compressor);
 		} else {
+			this.synths[synthIndex].lastSend = sendIndex;
 			if (this.fxPlugins[sendIndex]) {
 				this.synths[synthIndex].reconnect(this.fxPlugins[sendIndex].node)
 			} else {
