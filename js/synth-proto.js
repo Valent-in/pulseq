@@ -391,6 +391,11 @@ class SynthProto {
 		}
 	}
 
+	setBpm(bpm) {
+		this.bpm = bpm;
+		this.addFX(this.FXType);
+	}
+
 	destroy() {
 		for (let key in this)
 			if (this[key] && this[key].disconnect)

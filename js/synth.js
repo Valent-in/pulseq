@@ -357,9 +357,8 @@ class Synth extends SynthProto {
 	}
 
 	setBpm(bpm) {
-		this.bpm = bpm;
+		super.setBpm(bpm);
 		this.setLfo1Frequency(this.values.lfo1Value);
-		this.addFX(this.FXType);
 	}
 
 	addLfo2(isLfo) {
