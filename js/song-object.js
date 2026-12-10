@@ -140,6 +140,7 @@ function SongObject(onSynthChangeCallback) {
 			wamUi.resetFxSlotState(pluginIndex);
 		}
 		this.restoreSends(); // reconnect to same slot on plugin switch
+		onSynthChangeCallback();
 	}
 
 	this.loadSynthPlugin = async function (name, title) {
@@ -185,6 +186,8 @@ function SongObject(onSynthChangeCallback) {
 		for (let i = 0; i < this.sends.length; i++)
 			if (this.sends[i] == pluginIndex)
 				this.sends[i] = null
+
+		onSynthChangeCallback();
 	}
 
 	this.setBpm = function (bpm) {

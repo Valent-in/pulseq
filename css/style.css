@@ -776,6 +776,18 @@ input[type=range].range--volume {
 	float: left;
 }
 
+.synth-entry-plugin {
+	float: left;
+	font-size: 0.6rem;
+	color: #696969;
+	margin-top: 0.4rem;
+	margin-left: 0.2rem;
+	max-width: 30%;
+	overflow-x: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
 .js-synth-entry-menu {
 	float: right;
 	padding: 8px;
@@ -790,8 +802,9 @@ input[type=range].range--volume {
 	content: "Muted";
 	font-size: 0.6rem;
 	color: #fa0;
-	float: right;
-	margin-top: -4px;
+	position: absolute;
+	top: 6px;
+	right: 3rem;
 }
 
 #synth-list-main {

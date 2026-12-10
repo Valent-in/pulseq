@@ -241,13 +241,12 @@ function SynthHelper(songObj, synthUi, rebuildPatternSynthListCallback) {
 	document.getElementById("select-send-effect").onchange = (e) => {
 		let slot = e.target.value;
 
-		if (slot == "[none]") {
+		if (slot == "[none]")
 			songObj.setSend(selectedSynthIndex, null)
-			return;
-		}
+		else
+			songObj.setSend(selectedSynthIndex, Number(slot));
 
-		let index = Number(slot);
-		songObj.setSend(selectedSynthIndex, index);
+		that.rebuildSynthList();
 	}
 
 	document.getElementById("button-copy-synth").onclick = () => {
@@ -351,7 +350,11 @@ function SynthHelper(songObj, synthUi, rebuildPatternSynthListCallback) {
 		container.innerHTML = "";
 
 		for (let i = 0; i < songObj.synthNames.length; i++) {
-			let entry = createSynthEntry(songObj.synthNames[i], songObj.synths[i].isMuted);
+			let synthName = songObj.synthNames[i];
+			let isMuted = songObj.synths[i].isMuted;
+			let iPlugin = songObj.synthParams[i].pluginState && songObj.synthParams[i].pluginState.title;
+			let fxPlugin = songObj.pluginStates[songObj.sends[i]] && songObj.pluginStates[songObj.sends[i]].title;
+			let entry = createSynthEntry(synthName, iPlugin, fxPlugin, isMuted);
 			entry.id = "synth-list-entry_" + i;
 			container.appendChild(entry);
 
@@ -380,14 +383,27 @@ function SynthHelper(songObj, synthUi, rebuildPatternSynthListCallback) {
 		else
 			listInfo.textContent = "Instruments (" + voiceCount + "/" + songObj.synths.length + ")";
 
-		function createSynthEntry(name, isMuted) {
+		function createSynthEntry(name, iPlugin, fxPlugin, isMuted) {
 			let entry = document.createElement("DIV");
 
-			let text = document.createTextNode(name);
 			let tdiv = document.createElement("DIV");
 			tdiv.classList.add("synth-entry-name");
-			tdiv.appendChild(text);
+			tdiv.appendChild(document.createTextNode(name));
 			entry.appendChild(tdiv);
+
+			if (iPlugin) {
+				let pdiv = document.createElement("DIV");
+				pdiv.classList.add("synth-entry-plugin");
+				pdiv.appendChild(document.createTextNode(iPlugin));
+				entry.appendChild(pdiv);
+			}
+
+			if (fxPlugin) {
+				let ediv = document.createElement("DIV");
+				ediv.classList.add("synth-entry-plugin");
+				ediv.appendChild(document.createTextNode("> " + fxPlugin));
+				entry.appendChild(ediv);
+			}
 
 			let dots = document.createTextNode("•••");
 			let mdiv = document.createElement("DIV");

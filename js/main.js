@@ -190,7 +190,9 @@ console.log("%c\u25A0 %c\u25B6 %c\u25A0 %c PulseQuaver v" + DEFAULT_PARAMS.progr
 	}
 
 	function onSynthChange(...params) {
-		synthUi.assignSynth(...params);
+		if (params[0])
+			synthUi.assignSynth(...params);
+
 		synthHelper.rebuildSynthList();
 	}
 
