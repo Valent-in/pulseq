@@ -29,11 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Copy WAM plugins
       - name: Checkout plugins repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: 'valent-in/wam-plugins'
           path: 'wam-plugins'
@@ -42,7 +42,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           # Upload entire repository
           path: '.'
