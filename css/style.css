@@ -738,8 +738,8 @@ input[type=range].range--volume {
 	border-radius: 3px;
 	margin: 8px auto 8px auto;
 	padding: 8px 14px;
-	width: 80%;
-	max-width: 80vh;
+	width: 85%;
+	max-width: 90vh;
 	min-height: 2rem;
 	overflow: hidden;
 	-webkit-user-select: none;
@@ -1264,7 +1264,7 @@ input[type=file]:focus + span {
 	border: 1px solid #444;
 	background-color: #222;
 	border-radius: 3px;
-	width: 85vw;
+	width: 90vw;
 	min-width: 35vw;
 	max-width: 55vh;
 	padding: 5px 1.5vw;
