@@ -194,6 +194,8 @@ class SynthProto {
 
 		if (this.FX && !this.isMuted)
 			this.FX.wet.value = this.values.FXWetValue;
+
+		this.fxWetSweep = this.values.FXWetValue;
 	}
 
 	addFX(type) {
