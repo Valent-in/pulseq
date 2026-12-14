@@ -167,8 +167,7 @@ class Pattern {
 		}
 	}
 
-	transposeActiveLayer(steps) {
-		let layer = this.patternData[this.activeIndex];
+	transposeLayer(layer, steps, isTest) {
 		let buffer = [];
 
 		for (let i = 0; i < this.length; i++) {
@@ -184,9 +183,28 @@ class Pattern {
 				return false;
 		}
 
+		if (isTest)
+			return true;
+
 		for (let i = 0; i < this.length; i++)
 			if (buffer[i] !== null)
 				layer.notes[i] = DEFAULT_PARAMS.noteSet[buffer[i]];
+
+		return true;
+	}
+
+	transposeActiveLayer(steps) {
+		let layer = this.patternData[this.activeIndex];
+		return this.transposeLayer(layer, steps, false);
+	}
+
+	transposeAllLayers(steps) {
+		for (let e of this.patternData)
+			if (!this.transposeLayer(e, steps, true))
+				return false;
+
+		for (let e of this.patternData)
+			this.transposeLayer(e, steps, false);
 
 		return true;
 	}

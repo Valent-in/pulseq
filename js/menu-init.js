@@ -802,13 +802,14 @@ function menuInit(songObj, onSongChangeCallback, renderCallback, midiCallback) {
 	 * Layer transpose menu
 	 */
 	let transposeStepsInput = document.getElementById("input-transpose-value");
+	let transposeAllChk = document.getElementById("input-transpose-all");
 
 	document.getElementById("button-transpose-menu-close").onclick = () => {
 		hideModal("layer-transpose-modal-menu");
 	};
 
 	document.getElementById("button-apply-transpose").onclick = () => {
-		layerTranspose();
+		transpose();
 	};
 
 	transposeStepsInput.addEventListener("keydown", (event) => {
@@ -818,21 +819,26 @@ function menuInit(songObj, onSongChangeCallback, renderCallback, midiCallback) {
 
 	transposeStepsInput.addEventListener("keyup", (event) => {
 		if (enterPressed && event.key == "Enter") {
-			layerTranspose();
+			transpose();
 		}
 		enterPressed = false;
 	});
 
-	function layerTranspose() {
-		let steps = Number(transposeStepsInput.value);
-		let result = songObj.currentPattern.transposeActiveLayer(Math.floor(steps));
+	function transpose() {
+		let steps = Math.floor(transposeStepsInput.value);
+		let result;
 
-		if (!result) {
-			showAlert("No room for transposing");
-		} else {
+		if (transposeAllChk.checked)
+			result = songObj.currentPattern.transposeAllLayers(steps);
+		else
+			result = songObj.currentPattern.transposeActiveLayer(steps);
+
+		if (result) {
 			hideModal("pattern-modal-menu");
 			hideModal("layer-transpose-modal-menu");
 			onSongChangeCallback(false, null, true);
+		} else {
+			showAlert("No room for transposing");
 		}
 	}
 
