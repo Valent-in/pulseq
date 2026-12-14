@@ -110,9 +110,11 @@ class Pattern {
 		let layer = this.patternData[this.activeIndex];
 
 		for (let i = 0; i < this.length; i++) {
-			layer.volumes[i] += Math.round(volumeMod);
-			layer.volumes[i] = Math.max(layer.volumes[i], -99);
-			layer.volumes[i] = Math.min(layer.volumes[i], 0);
+			if (layer.notes[i]) {
+				layer.volumes[i] += Math.round(volumeMod);
+				layer.volumes[i] = Math.max(layer.volumes[i], -99);
+				layer.volumes[i] = Math.min(layer.volumes[i], 0);
+			}
 		}
 	}
 
