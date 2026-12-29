@@ -434,6 +434,7 @@ button.button--play.button--play-loop {
 	min-width: 2rem;
 }
 
+.automation-tab,
 .group-tab {
 	display: inline-block;
 	border: 1px solid #333;
@@ -441,6 +442,7 @@ button.button--play.button--play-loop {
 	background-color: #191919;
 }
 
+.automation-tab.tab--active,
 .group-tab.tab--active {
 	background-color: #225;
 	border: 1px solid #55c;
@@ -1427,10 +1429,19 @@ button.button--arrow-up {
 }
 
 #canvas-osc-editor {
+	display: block;
 	width: 100%;
 	max-width: min(90vw, 70vh);
 	max-height: min(85vw, 68vh);
-	margin-bottom: 4px;
+	margin-bottom: 7px;
+	touch-action: none;
+}
+
+#canvas-automation-editor {
+	display: block;
+	width: 100%;
+	max-width: min(90vw, 70vh);
+	max-height: min(85vw, 68vh);
 	touch-action: none;
 }
 

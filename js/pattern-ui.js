@@ -20,6 +20,7 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 	let barLength = 0;
 	let velocityStep = 12;
 
+	let autoEditor = new AutomationEditor(songObj, redrawActiveLayer);
 	let autoRow, automationControls;
 	let automationFreqMod = 3.5;
 	let automationQMod = 15;
@@ -333,7 +334,7 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 			this.setLength(ptrn.length);
 
 		this.clearGrid();
-		redrawActiveLayer(ptrn.patternData[ptrn.activeIndex]);
+		redrawActiveLayer();
 		redrawShadowLayers(ptrn.patternData, ptrn.activeIndex);
 		updateBarSeparator();
 
@@ -666,6 +667,11 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 		if (!e.target.classList.contains("js-auto-cell"))
 			return;
 
+		if (e.target.id == "automation-levels-set") {
+			autoEditor.openEditor(checkAutoLock() >= 0);
+			return;
+		}
+
 		if (!checkFilter() && !checkFx()) {
 			showToast("No automation target present");
 			return;
@@ -676,11 +682,6 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 			let index = songObj.currentPattern.patternData[autoLayerIndex].synthIndex;
 			let name = songObj.synthNames[index];
 			showToast(`Use ${name} layer [${autoLayerIndex + 1}]`);
-			return;
-		}
-
-		if (e.target.id == "automation-levels-set") {
-			automationControls.classList.toggle("nodisplay");
 			return;
 		}
 
@@ -715,8 +716,14 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 		if (!checkFilter() && !checkFx())
 			return;
 
-		if (e.target.id == "automation-levels-set")
+		if (e.target.id == "automation-levels-set") {
+			pressTimeout = setTimeout(() => {
+				cancelClick = true;
+				if (checkAutoLock() == -1)
+					automationControls.classList.toggle("nodisplay");
+			}, DEFAULT_PARAMS.pressDelay);
 			return;
+		}
 
 		let index = Number(e.target.dataset.index);
 		let layer = songObj.currentPattern.patternData[songObj.currentPattern.activeIndex];
@@ -871,7 +878,8 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 			}`;
 	}
 
-	function redrawActiveLayer(ptrnData) {
+	function redrawActiveLayer() {
+		let ptrnData = songObj.currentPattern.patternData[songObj.currentPattern.activeIndex];
 		for (let i = 0; i < ptrnData.notes.length; i++) {
 			if (!ptrnData.notes[i])
 				continue;
@@ -942,7 +950,7 @@ function PatternUi(songObj, assignSynthCallback, onSongChangeCallback) {
 		let pattern = songObj.currentPattern;
 		let activeIndex = songObj.currentPattern.activeIndex;
 		let synthIndex = pattern.patternData[activeIndex].synthIndex;
-		let automated = true;
+
 		for (let k = 0; k < activeIndex; k++)
 			if (pattern.patternData[k].synthIndex === synthIndex)
 				return k;

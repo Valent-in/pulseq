@@ -63,6 +63,7 @@
 	<script defer src="js/synth-helper.js"></script>
 	<script defer src="js/waveform-editor.js"></script>
 
+	<script defer src="js/automation-editor.js"></script>
 	<script defer src="js/pattern.js"></script>
 	<script defer src="js/pattern-ui.js"></script>
 	<script defer src="js/arrange-ui.js"></script>
@@ -1100,6 +1101,26 @@
 					<button id="button-create-pattern" class="button-modal-bottom notranslate"
 						translate="no">OK</button>
 					<button id="button-pattern-copy-menu-close" class="button-modal-bottom">Cancel</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="automation-modal-menu" class="modal-container force-centered nodisplay">
+			<div class="modal-box">
+				<div class="modal-box-block">
+					<div id="automation-tabs" style="margin-bottom:6px;">
+						<button id="tab-volum" data-tab="volum" class="tab automation-tab">Volume</button>
+						<button id="tab-filtf" data-tab="filtf" class="tab automation-tab">Filt. F</button>
+						<button id="tab-filtq" data-tab="filtq" class="tab automation-tab">Filt. P</button>
+						<button id="tab-fxwet" data-tab="fxwet" class="tab automation-tab">FX wet</button>
+					</div>
+					<div>
+						<canvas id="canvas-automation-editor" width="440" height="440"></canvas>
+					</div>
+				</div>
+				<div class="modal-box-block modal-box-footer">
+					<button id="button-clear-automation" class="button--small">Clear</button>
+					<button id="button-automation-menu-close" class="button-modal-bottom">Close</button>
 				</div>
 			</div>
 		</div>
